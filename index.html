@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuéntralo U · Objetos perdidos y encontrados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/inicio"><i class="fa-solid fa-magnifying-glass-location"></i> Encuéntralo U</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav id="nav">
+      <a href="#/inicio" data-r="inicio"><i class="fa-solid fa-house"></i> Inicio</a>
+      <a href="#/perdido" data-r="perdido"><i class="fa-solid fa-circle-question"></i> Perdí algo</a>
+      <a href="#/encontrado" data-r="encontrado"><i class="fa-solid fa-hand-holding-heart"></i> Encontré algo</a>
+      <a href="#/listado" data-r="listado"><i class="fa-solid fa-list"></i> Todos los registros</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="view-inicio" hidden>
+      <div class="hero">
+        <h1>Lo que se perdió en el campus puede volver a casa.</h1>
+        <p>Registra lo que perdiste o lo que encontraste, y busca entre los objetos registrados por otros estudiantes.</p>
+        <form id="heroSearch" class="searchbar" role="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="heroQ" placeholder="Busca por nombre, descripción, categoría o lugar" aria-label="Buscar objetos">
+          <button class="btn primary" type="submit">Buscar</button>
+        </form>
+        <div class="actions">
+          <a class="btn lost" href="#/perdido"><i class="fa-solid fa-circle-question"></i> Perdí algo</a>
+          <a class="btn found" href="#/encontrado"><i class="fa-solid fa-hand-holding-heart"></i> Encontré algo</a>
+        </div>
+      </div>
+      <p class="summary" id="summary"></p>
+      <p class="notice"><i class="fa-solid fa-circle-info"></i> Esta versión guarda los registros solo en tu navegador. No se comparten con otros estudiantes ni con tus otros dispositivos.</p>
+      <h2>Últimos registros</h2>
+      <div class="grid" id="recent"></div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section id="view-form" hidden>
+      <h1 id="formTitle">Registrar objeto</h1>
+      <form id="itemForm" class="panel" novalidate>
+        <fieldset class="seg" id="tipoSet">
+          <legend>¿Qué quieres registrar?</legend>
+          <label><input type="radio" name="tipo" value="perdido"><span><i class="fa-solid fa-circle-question"></i> Lo perdí</span></label>
+          <label><input type="radio" name="tipo" value="encontrado"><span><i class="fa-solid fa-hand-holding-heart"></i> Lo encontré</span></label>
+        </fieldset>
+        <div class="row">
+          <div class="field">
+            <label for="nombre">Nombre del objeto</label>
+            <input id="nombre" name="nombre" maxlength="60" placeholder="Ej.: Llaves con llavero azul">
+            <span class="err" data-for="nombre"></span>
+          </div>
+          <div class="field">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria"></select>
+            <span class="err" data-for="categoria"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" rows="3" maxlength="300" placeholder="Color, marca, señas particulares…"></textarea>
+          <span class="err" data-for="descripcion"></span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="lugar">Lugar</label>
+            <input id="lugar" name="lugar" maxlength="80" placeholder="Ej.: Biblioteca, segundo piso">
+            <span class="err" data-for="lugar"></span>
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date">
+            <span class="err" data-for="fecha"></span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="saveBtn">Guardar registro</button>
+          <a class="btn ghost" href="#/listado">Cancelar</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- LISTADO -->
+    <section id="view-listado" hidden>
+      <h1>Todos los registros</h1>
+      <div class="filters">
+        <div class="searchbar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="q" placeholder="Nombre, descripción, categoría o lugar" aria-label="Buscar">
+        </div>
+        <select id="fCat" aria-label="Filtrar por categoría"></select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="list"></div>
+    </section>
+  </main>
+
+  <footer>Proyecto universitario · Los registros se guardan solo en este navegador y no se comparten entre dispositivos.</footer>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <p id="confirmMsg"></p>
+      <div class="form-actions">
+        <button class="btn danger" value="ok">Eliminar</button>
+        <button class="btn ghost" value="cancel">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
